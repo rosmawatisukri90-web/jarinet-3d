@@ -243,7 +243,7 @@ footer.copy{text-align:center;color:#ffffffb3;font-size:.8rem;margin:14px 0 6px}
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 // Isi dua nilai ini dari Supabase Project Settings > API. Gunakan anon/public key, BUKAN service_role.
-const SUPABASE_URL = "https://jonzkrqspalcjvvvghjo.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://jonzkrqspalcjvvvghjo.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_SqrPE7VV1xe19fOhc4lmpg_1ti95eXe";
 const SUPABASE_READY = /^https:\/\//.test(SUPABASE_URL) && !SUPABASE_URL.includes("GANTI_") && !SUPABASE_ANON_KEY.includes("GANTI_");
 const db = SUPABASE_READY && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
