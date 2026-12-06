@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="#172554">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JariNet 3D">
+<title>JariNet 3D - Praktik Kabel UTP Informatika XI</title>
+<style>
+:root{--bg:#0f172a;--card:#fff;--ink:#0f172a;--mut:#64748b;--pri:#2563eb;--ok:#16a34a;--bad:#dc2626;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#172554}
+body{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(160deg,#0f172a,#1e3a8a) fixed;color:var(--ink);min-height:100vh;padding:12px}
+.wrap{max-width:980px;margin:0 auto}
+header{color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+header h1{font-size:1.15rem}
+#hud{font-size:.85rem;display:flex;gap:6px;flex-wrap:wrap}
+#hud span{background:#ffffff22;padding:4px 10px;border-radius:99px}
+.screen{display:none;background:var(--card);border-radius:16px;padding:18px;box-shadow:0 10px 40px #0006}
+.screen.on{display:block}
+h2{font-size:1.2rem;margin-bottom:8px}
+h3{font-size:1rem;margin:10px 0 6px}
+p{line-height:1.5;margin-bottom:8px}
+.mut{color:var(--mut);font-size:.88rem}
+label{display:block;font-weight:600;margin:8px 0 4px;font-size:.9rem}
+input{width:100%;padding:11px;border:2px solid var(--line);border-radius:10px;font-size:1rem}
+input:focus{border-color:var(--pri);outline:none}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;background:var(--pri);color:#fff;cursor:pointer}
+button:hover:not(:disabled){filter:brightness(1.1)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.sec{background:#e2e8f0;color:var(--ink)}
+button.ok{background:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+figure{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:#f8fafc}
+figure canvas{width:100%;height:210px;display:block;border-radius:8px;background:#134e4a;touch-action:pan-y;cursor:grab}
+figcaption{font-size:.8rem;font-weight:700}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em}
+.case{background:#eff6ff;border:2px solid #bfdbfe;border-radius:14px;padding:14px;text-align:center}
+#caseText{text-align:left;font-size:.95rem;line-height:1.6;margin-top:10px}
+.case svg{width:100%;max-width:520px;height:auto}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.choices button{padding:18px 8px;font-size:1.05rem}
+.fb{padding:12px;border-radius:12px;margin-top:12px;border:2px solid}
+.fb.good{background:#f0fdf4;border-color:#86efac}
+.fb.no{background:#fef2f2;border-color:#fca5a5}
+.stds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.std{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+.std div{display:flex;align-items:center;gap:6px;font-size:.8rem;margin:2px 0}
+.chip{display:inline-block;width:34px;height:12px;border-radius:3px;border:1px solid #0004;flex:none}
+.steps{display:flex;gap:4px;margin-bottom:10px}
+.steps div{flex:1;text-align:center;font-size:.7rem;padding:6px 2px;border-radius:8px;background:#f1f5f9;color:var(--mut);font-weight:700}
+.steps div.now{background:var(--pri);color:#fff}
+.steps div.done{background:#dcfce7;color:#166534}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.mat{background:#134e4a radial-gradient(#ffffff18 1px,transparent 1px);background-size:14px 14px;border-radius:12px}
+#work{width:100%;height:470px;display:block;touch-action:pan-y;cursor:grab}
+#tool{width:100%;height:230px;display:block;border-radius:12px;background:#334155;touch-action:pan-y;cursor:grab}
+.pins{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.slot{border:2px dashed #94a3b8;border-radius:8px;height:100px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;background:#f8fafc;cursor:pointer}
+.slot b{position:absolute;bottom:1px;font-size:.75rem;color:var(--mut)}
+.slot.over{border-color:var(--pri);background:#dbeafe}
+.tray{display:flex;justify-content:center;gap:4px;min-height:118px;background:#f1f5f9;border-radius:10px;padding:6px;margin-top:8px;flex-wrap:wrap}
+.wire{width:100%;max-width:26px;height:74px;border-radius:5px;border:1px solid #0006;touch-action:none;cursor:grab;user-select:none;box-shadow:inset 4px 0 5px #fff6,inset -4px 0 5px #0004}
+.tray .wire{width:26px}
+.trayitem{display:flex;flex-direction:column;align-items:center;width:38px;font-size:.62rem;text-align:center;line-height:1.1;gap:3px}
+.ghost{position:fixed;pointer-events:none;z-index:99;width:26px;transform:translate(-50%,-50%) rotate(8deg)}
+#msg{margin-top:8px;padding:10px;border-radius:10px;background:#eff6ff;font-size:.9rem;min-height:62px}
+#msg.warn{background:#fef2f2;color:#991b1b}
+#tester{width:100%;height:400px;display:block;touch-action:pan-y;cursor:grab;background:#1e293b;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:5px;text-align:center}
+td.x{background:#fee2e2}
+#card{max-width:520px;margin:0 auto;border:3px solid var(--pri);border-radius:18px;overflow:hidden}
+#card .top{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;text-align:center;padding:14px}
+#card .body{padding:14px}
+#card .total{text-align:center;margin-top:10px}
+#card .total b{font-size:3.2rem;display:block;line-height:1.1}
+.badge{display:inline-block;padding:6px 18px;border-radius:99px;color:#fff;font-weight:800}
+ul{padding-left:18px;font-size:.9rem;line-height:1.5}
+@media(max-width:720px){#work{height:340px}#tester{height:320px}.bench{grid-template-columns:minmax(0,1fr)}figure canvas{height:150px}.screen{padding:12px}.stds{gap:6px}}
+@media print{body{background:#fff}header,.noprint{display:none!important}.screen{box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ===== Kompatibilitas lintas perangkat (Safari/iOS, Android, Windows) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:-webkit-fill-available;min-height:100dvh;
+  padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));
+  padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));
+  -webkit-font-smoothing:antialiased}
+button,input{-webkit-appearance:none;appearance:none;font-family:inherit}
+input{border-radius:10px;font-size:16px;-webkit-user-select:text;user-select:text} /* 16px: cegah zoom otomatis iOS */
+button{touch-action:manipulation;min-height:44px;-webkit-user-select:none;user-select:none}
+canvas,.wire,.slot,.tray,.trayitem,.ghost{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{max-width:100%}
+.wire{-webkit-user-drag:none}
+/* cadangan untuk browser lama tanpa dukungan flex-gap (iOS<14.5) */
+.nogap #hud>*{margin:0 6px 6px 0}
+.nogap .row>*{margin:0 10px 10px 0}
+.nogap .steps>*{margin-right:4px}.nogap .steps>*:last-child{margin-right:0}
+.nogap .tray>*{margin:0 2px 4px}
+.nogap header{margin-bottom:10px}
+@media(max-width:720px){button{min-height:46px}.choices button{padding:16px 6px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+footer.copy{text-align:center;color:#ffffffb3;font-size:.8rem;margin:14px 0 6px}
+@media print{footer.copy{color:#475569}}
+
+/* Dashboard guru dan status penyimpanan */
+.adminbox{margin-top:18px;padding:14px;border:2px solid #bfdbfe;border-radius:14px;background:#f8fafc}
+.adminbox input{margin:4px 0 8px}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.status{padding:9px;border-radius:9px;background:#eff6ff;margin:8px 0;font-size:.9rem}
+#adminTableWrap{overflow:auto;margin-top:12px}#adminTable{min-width:760px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>🔌 JariNet 3D · Praktik Kabel UTP</h1><div id="hud"></div></header>
+
+<div id="nojs" style="background:#fef08a;padding:12px;border-radius:10px;margin-bottom:10px;font-weight:700">⚠ Memuat JariNet 3D…</div>
+
+<section class="screen on" id="s-start">
+  <h2>Selamat datang, calon teknisi jaringan!</h2>
+  <p class="mut">Analisis kasus, rakit ujung A dan B, uji dengan LAN tester, lalu dapatkan kartu nilaimu.</p>
+  <h3>Alat dan Bahan</h3>
+  <div class="grid4">
+    <figure><canvas id="pic-cable" aria-label="Model 3D kabel UTP"></canvas><figcaption>Kabel UTP (4 pasang)</figcaption></figure>
+    <figure><canvas id="pic-tool" aria-label="Model 3D tang crimping"></canvas><figcaption>Tang Crimping</figcaption></figure>
+    <figure><canvas id="pic-rj" aria-label="Model 3D konektor RJ-45"></canvas><figcaption>Konektor RJ-45 (8P8C)</figcaption></figure>
+    <figure><canvas id="pic-tester" aria-label="Model 3D LAN tester"></canvas><figcaption>LAN Tester (Master + Remote)</figcaption></figure>
+  </div>
+  <p class="mut">🔄 Seret setiap model untuk memutarnya 360°. Klik dua kali agar berputar otomatis lagi.</p>
+  <form id="form">
+    <label for="nama">Nama Siswa</label>
+    <input id="nama" maxlength="40" placeholder="Tulis nama lengkap" autocomplete="off">
+    <label for="kelas">Kelas</label>
+    <input id="kelas" maxlength="12" placeholder="Contoh: XI-A" autocomplete="off">
+    <div class="err" id="formErr"></div>
+    <button type="button" id="bStart">Mulai Praktik ▶</button>
+  </form>
+  <div class="adminbox">
+    <b>Area Guru</b>
+    <p class="mut">Masuk untuk melihat rekap nilai seluruh kelas.</p>
+    <button type="button" class="sec" id="bTeacher">Buka Dashboard Guru</button>
+  </div>
+</section>
+
+<section class="screen" id="s-quiz">
+  <h2>Studi Kasus Jaringan</h2>
+  <div class="case"><svg id="caseSvg" viewBox="0 0 520 130"></svg><p id="caseText"></p></div>
+  <p><b>Analisis ceritanya: perangkat apa saja yang terhubung dan seperti apa jenis port masing-masing? Setelah itu tentukan jenis kabel UTP yang tepat.</b></p>
+  <div class="choices">
+    <button data-ans="straight">⇉ Straight-Through</button>
+    <button data-ans="cross">⤨ Cross-Over</button>
+  </div>
+  <div id="quizFb"></div>
+</section>
+
+<section class="screen" id="s-lab">
+  <h2 id="labTitle"></h2>
+  <div class="steps" id="steps"></div>
+  <div class="bench">
+    <div class="panel">
+      <div class="mat"><canvas id="work" aria-label="Model 3D kabel dan konektor RJ-45"></canvas></div>
+      <p class="mut">✋ <b>Angkat Tang atau RJ-45</b>: ketuk sekali (atau seret), bawa ke kabel, lalu ketuk/lepas. Tang dipakai untuk kupas, potong, dan crimping. Seret bagian kosong untuk memutar 3D.</p>
+    </div>
+    <div class="panel">
+      <canvas id="tool" aria-label="Model 3D tang crimping, seret untuk memutar"></canvas>
+      <div id="msg" role="status"></div>
+      <h3>② Susun warna ke pin 1–8</h3>
+      <p class="mut">Geser warna ke pin, atau klik warna untuk mengisi pin kosong pertama. Klik pin terisi untuk melepas.</p>
+      <div class="pins" id="pins"></div>
+      <div class="tray" id="tray"></div>
+      <div class="row">
+        <button class="sec" id="bReset">↺ Ulangi ujung ini</button>
+        <button class="ok" id="bNext" disabled>Lanjut ▶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="s-test">
+  <h2>Uji LAN Tester</h2>
+  <canvas id="tester" aria-label="Model 3D LAN tester"></canvas>
+  <p class="mut">✋ Seret konektor <b>A ke port MASTER</b> dan <b>B ke port REMOTE</b>. Seret bagian kosong untuk memutar.</p>
+  <div id="testOut"></div>
+  <div class="row">
+    <button id="bPlug">🔌 Pasang otomatis</button>
+    <button class="sec" id="bReplay">⟳ Putar tes lagi</button>
+    <button class="sec" id="bRedoA">Rakit ulang Ujung A</button>
+    <button class="sec" id="bRedoB">Rakit ulang Ujung B</button>
+    <button class="sec" id="bRedoAll">Rakit ulang keduanya</button>
+    <button class="ok" id="bScore">Lihat Kartu Nilai ▶</button>
+  </div>
+</section>
+
+<section class="screen" id="s-admin">
+  <h2>Dashboard Guru — Rekap JariNet 3D</h2>
+  <div id="loginPanel" class="adminbox">
+    <p class="mut">Gunakan email dan kata sandi akun guru Supabase yang sudah didaftarkan oleh pengelola.</p>
+    <label for="teacherEmail">Email Guru</label><input id="teacherEmail" type="email" autocomplete="username" placeholder="email guru">
+    <label for="teacherPassword">Kata Sandi</label><input id="teacherPassword" type="password" autocomplete="current-password" placeholder="Kata sandi">
+    <div class="admin-actions"><button id="bLogin">Masuk</button><button class="sec" id="bBackStart">Kembali</button></div>
+    <div id="loginStatus" class="status" role="status">Dashboard memerlukan konfigurasi Supabase.</div>
+  </div>
+  <div id="dashboardPanel" hidden>
+    <div class="admin-actions"><button class="sec" id="bLogout">Keluar</button><button class="sec" id="bRefresh">Muat Ulang</button></div>
+    <div class="adminbox">
+      <label for="classFilter">Filter Kelas</label><select id="classFilter" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px"><option value="">Semua kelas</option></select>
+      <label for="nameFilter">Cari Nama Siswa</label><input id="nameFilter" placeholder="Ketik nama siswa">
+      <div class="admin-actions"><button id="bExcel">Unduh Excel (.xlsx)</button><button class="sec" id="bPdf">Cetak / Simpan PDF</button></div>
+      <div id="dashStatus" class="status" role="status">Belum memuat data.</div>
+    </div>
+    <div id="adminTableWrap"><table id="adminTable"><thead><tr><th>Nama</th><th>Kelas</th><th>Kasus</th><th>Kabel</th><th>Analisis</th><th>Pin</th><th>SOP</th><th>Waktu</th><th>Total</th><th>Predikat</th><th>Tanggal</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="screen" id="s-score">
+  <div id="card">
+    <div class="top"><h2>🏅 KARTU NILAI PRAKTIK</h2><div>Informatika Kelas XI · Perakitan Kabel UTP</div></div>
+    <div class="body">
+      <table id="cardTable"></table>
+      <div class="total">TOTAL NILAI<b id="total"></b><span class="badge" id="pred"></span></div>
+      <p class="mut" id="cardNote" style="text-align:center;margin-top:10px"></p>
+    </div>
+  </div>
+  <p class="mut noprint" style="text-align:center;margin-top:10px">Screenshot kartu ini, lalu kirim ke guru.</p>
+  <div class="row noprint" style="justify-content:center">
+    <button class="sec" onclick="window.print()">🖨 Cetak / Simpan PDF</button>
+    <button id="bAgain">Main Lagi</button>
+  </div>
+</section>
+<footer class="copy">&copy; @Rs_2026. All rights reserved.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+// Isi dua nilai ini dari Supabase Project Settings > API. Gunakan anon/public key, BUKAN service_role.
+const SUPABASE_URL = "https://jonzkrqspalcjvvvghjo.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_SqrPE7VV1xe19fOhc4lmpg_1ti95eXe";
+const SUPABASE_READY = /^https:\/\//.test(SUPABASE_URL) && !SUPABASE_URL.includes("GANTI_") && !SUPABASE_ANON_KEY.includes("GANTI_");
+const db = SUPABASE_READY && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let dashboardRows = [];
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- Data ---------- */
+const W = {
+  po:{n:"Putih-Oranye",c:"#f97316",s:1}, o:{n:"Oranye",c:"#f97316"},
+  ph:{n:"Putih-Hijau",c:"#16a34a",s:1},  h:{n:"Hijau",c:"#16a34a"},
+  pb:{n:"Putih-Biru",c:"#2563eb",s:1},   b:{n:"Biru",c:"#2563eb"},
+  pc:{n:"Putih-Cokelat",c:"#854d0e",s:1},c:{n:"Cokelat",c:"#854d0e"}
+};
+const T568B = ["po","o","ph","b","pb","h","pc","c"];
+const T568A = ["ph","h","po","b","pb","o","pc","c"];
+const CASES = [
+  ["PC","Switch","straight","Pak Dimas, guru Informatika, baru menata ulang Lab Komputer 2. Ada 20 PC siswa yang harus tersambung ke jaringan sekolah, dan tiap PC hanya punya satu port LAN pada kartu jaringannya. Di sudut ruangan sudah terpasang sebuah perangkat berport banyak yang bertugas meneruskan data hanya ke tujuan yang tepat. Kamu diminta menyiapkan kabel untuk menghubungkan salah satu PC siswa ke perangkat tersebut."],
+  ["Laptop","Laptop","cross","Rani dan Bayu sedang mengerjakan tugas kelompok di taman sekolah. Tidak ada Wi-Fi, router, maupun switch di sekitar mereka. Rani ingin memindahkan file presentasi berukuran besar ke laptop Bayu secepat mungkin lewat kabel LAN. Kedua laptop sama-sama memiliki satu port Ethernet. Kabel seperti apa yang perlu kamu rakit untuk mereka?"],
+  ["Switch","Switch","cross","Gedung baru SMK Nusantara punya dua lantai. Di lantai 1 terpasang satu switch yang melayani ruang guru, dan di lantai 2 terpasang switch lain yang melayani tiga ruang kelas. Kepala sekolah ingin kedua ruangan ini berada dalam satu jaringan yang sama. Teknisi harus menyambungkan port biasa (bukan port uplink) pada kedua switch tersebut dengan satu kabel UTP."],
+  ["Router","Switch","straight","Pada rak jaringan sekolah, Router menerima internet dari penyedia layanan dan harus membaginya ke seluruh gedung. Di sebelahnya ada Switch distribusi yang akan memecah koneksi itu ke berbagai ruangan. Admin jaringan meminta kamu menyiapkan kabel penghubung antara port LAN Router dan salah satu port Switch distribusi tersebut."],
+  ["Router","Laptop","cross","Saat jaringan sekolah sedang diperbaiki, Bu Sari harus membuka halaman pengaturan Router untuk mengubah konfigurasi. Switch di ruang server dimatikan, sehingga tidak ada perangkat perantara. Satu-satunya cara adalah menyambungkan Laptop miliknya langsung ke port Ethernet Router memakai kabel UTP. Kabel apa yang harus kamu siapkan?"],
+  ["Switch","Access Point","straight","Perpustakaan sekolah sering dikeluhkan karena sinyal Wi-Fi-nya lemah. Pihak sekolah memasang sebuah Access Point di langit-langit ruang baca. Perangkat ini hanya punya satu port LAN dan harus mendapatkan jaringan dari Switch di ruang server. Kamu bertugas membuat kabel UTP yang akan ditarik dari Switch menuju Access Point itu."],
+  ["Router","Router","cross","SMK Nusantara memiliki dua gedung terpisah. Setiap gedung punya Router sendiri untuk mengatur jaringan lokalnya. Kepala sekolah ingin dua Router tersebut saling terhubung langsung lewat port Ethernet, tanpa switch di antaranya, agar data antargedung bisa saling dikirim. Tentukan kabel yang harus kamu rakit untuk menyambungkan keduanya."],
+  ["Server","Hub","straight","Di ruang server sekolah ada sebuah Server yang menyimpan data nilai siswa. Agar bisa diakses dari banyak komputer, Server harus dihubungkan ke Hub tua yang masih dipakai sebagai pusat penghubung jaringan di ruangan itu. Server memakai port LAN seperti pada komputer biasa. Kamu diminta menyiapkan kabel penghubung antara Server dan Hub tersebut."]
+];
+const STEP_NAMES = ["Kupas","Urutkan","Rapikan & Potong","Masukkan RJ-45","Crimp"];
+
+/* ---------- State ---------- */
+let G, run = 0;
+const newEnd = () => ({stripped:false,pins:Array(8).fill(null),cut:false,inserted:false,crimped:false,tray:shuffle([...T568B])});
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
+  window.scrollTo(0,0);
+}
+
+/* ---------- Waktu ---------- */
+let tStart = null;
+const elapsed = () => G ? G.time + (tStart ? (Date.now()-tStart)/1000 : 0) : 0;
+const startClock = () => { if(!tStart) tStart = Date.now(); };
+const stopClock = () => { if(tStart){G.time = elapsed(); tStart = null;} };
+const fmt = s => String(s/60|0).padStart(2,"0")+":"+String(s%60|0).padStart(2,"0");
+function hud(){
+  const el = $("#hud"); el.textContent = "";
+  if(!G) return;
+  [`👤 ${G.nama} (${G.kelas})`, `⏱ ${fmt(elapsed())}`, `⚠ Pelanggaran SOP: ${G.violations}`].forEach(t=>{
+    const s=document.createElement("span"); s.textContent=t; el.appendChild(s);
+  });
+}
+setInterval(hud,500);
+
+/* ---------- Suara ---------- */
+let ac;
+function beep(f=800,d=.08){
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==="suspended"&&ac.resume) ac.resume();
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.frequency.value=f; g.gain.value=.08; o.connect(g); g.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime+d);
+  }catch(e){}
+}
+
+/* ---------- Mesin 3D mini (Canvas 2D, tanpa pustaka) ---------- */
+const V3={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+  norm:a=>{const l=Math.hypot(...a)||1;return [a[0]/l,a[1]/l,a[2]/l]}};
+function makeView(cv,opt){
+  const g=cv.getContext("2d"), v={yaw:opt.yaw,el:opt.el,items:[],g,cv};
+  let drag=null, held=null, carry=false, start=[0,0], was=false;
+  const local=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+  /* benda yang bisa diseret: {get():titik, radius, move(titik), drop(titik)} */
+  v.grabs=[];
+  const hit=e=>{if(!v.f)return null;const [x,y]=local(e);let best=null,bd=1e9;
+    v.grabs.forEach(o=>{if(o.can&&!o.can())return;o.get().forEach(p=>{const P=v.proj(p),d=Math.hypot(P[0]-x,P[1]-y);
+      if(d<Math.max(30,o.radius*v.F/P[2])&&d<bd){best=o;bd=d}})});return best};
+  const world=(e,h)=>{const [x,y]=local(e);const d=[0,1,2].map(i=>v.f[i]*v.F+v.r[i]*(x-v.w/2)-v.u[i]*(y-v.h/2));
+    const t=(h-v.pos[1])/d[1];return [v.pos[0]+d[0]*t,h,v.pos[2]+d[2]*t]};
+  cv.addEventListener("touchstart",e=>{if(held||hit(e.touches[0]))e.preventDefault()},{passive:false});
+  cv.addEventListener("touchmove",e=>{if(held)e.preventDefault()},{passive:false});
+  v.release=()=>{ if(held) held.drop(null); held=drag=null; carry=false; };
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId); start=[e.clientX,e.clientY]; was=carry;
+    if(!carry) held=hit(e);
+    if(held){held.move(world(e,.8));return} drag=[e.clientX,e.clientY]});
+  cv.addEventListener("pointermove",e=>{
+    if(held){held.move(world(e,.8));return}
+    if(!drag){cv.style.cursor=hit(e)?"pointer":"grab";return}
+    v.touched=true; v.yaw+=(e.clientX-drag[0])*.01;
+    v.el=Math.max(.2,Math.min(1.5,v.el+(e.clientY-drag[1])*.006)); drag=[e.clientX,e.clientY]});
+  cv.addEventListener("pointerup",e=>{drag=null; if(!held) return;
+    /* ketukan pertama = angkat dan tahan; ketukan berikutnya = letakkan */
+    if(!was&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<8){carry=true;return}
+    const o=held; held=null; carry=false; o.drop(world(e,.8))});
+  cv.addEventListener("pointercancel",()=>v.release());
+  cv.addEventListener("dblclick",()=>{v.yaw=opt.yaw;v.el=opt.el;v.touched=false});
+  v.begin=()=>{
+    if(opt.spin&&!v.touched) v.yaw+=opt.spin;
+    const w=cv.clientWidth,h=cv.clientHeight,r=Math.min(devicePixelRatio||1,2);
+    if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+    g.setTransform(r,0,0,r,0,0); g.clearRect(0,0,w,h);
+    const d=30,t=opt.target,ce=Math.cos(v.el);
+    v.pos=[t[0]-d*ce*Math.cos(v.yaw),t[1]+d*Math.sin(v.el),t[2]+d*ce*Math.sin(v.yaw)];
+    v.f=V3.norm(V3.sub(t,v.pos)); v.r=V3.norm(V3.cross(v.f,[0,1,0])); v.u=V3.cross(v.r,v.f);
+    v.F=d*Math.min(w/opt.spanW,h/opt.spanH); v.w=w; v.h=h; v.items=[];
+    if(opt.floor===undefined) return;
+    g.strokeStyle="#ffffff1c"; g.lineWidth=1;
+    for(let i=-8;i<=8;i++){ line([i,opt.floor,-8],[i,opt.floor,8]); line([-8,opt.floor,i],[8,opt.floor,i]); }
+  };
+  const proj=v.proj=p=>{const q=V3.sub(p,v.pos),z=V3.dot(q,v.f);return [v.w/2+v.F*V3.dot(q,v.r)/z,v.h/2-v.F*V3.dot(q,v.u)/z,z]};
+  const line=(a,b)=>{const A=proj(a),B=proj(b);g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke()};
+  /* bidang datar */
+  v.face=(pts,color,alpha=1,bias=0,edge)=>{
+    const P=pts.map(proj), z=P.reduce((s,p)=>s+p[2],0)/P.length-bias;
+    const n=V3.norm(V3.cross(V3.sub(pts[1],pts[0]),V3.sub(pts[2],pts[0])));
+    const light=.55+.45*Math.abs(V3.dot(n,V3.norm([-.4,.9,.3])));
+    const c=[1,3,5].map(i=>Math.round(parseInt(color.slice(i,i+2),16)*light));
+    v.items.push({z,draw(){g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();
+      g.fillStyle=`rgba(${c},${alpha})`;g.fill();g.strokeStyle=edge||(alpha<1?"#e0f2fe66":`rgb(${c})`);g.lineWidth=edge?1.2:.7;g.stroke()}});
+  };
+  v.box=(c,s,color,alpha=1,bias=0,edge)=>{
+    const P=i=>[c[0]+(i&1?.5:-.5)*s[0],c[1]+(i&2?.5:-.5)*s[1],c[2]+(i&4?.5:-.5)*s[2]];
+    [[0,2,6,4],[1,5,7,3],[0,4,5,1],[2,3,7,6],[0,1,3,2],[4,6,7,5]].forEach(f=>v.face(f.map(P),color,alpha,bias,edge));
+  };
+  /* silinder sejajar sumbu x (jaket kabel) */
+  v.cyl=(x0,x1,rad,color,alpha=1)=>{
+    const N=20, steps=Math.max(1,Math.ceil((x1-x0)/.7)), P=(x,k)=>{const a=k/N*Math.PI*2;return [x,Math.cos(a)*rad,Math.sin(a)*rad]};
+    for(let j=0;j<steps;j++){const a=x0+(x1-x0)*j/steps,b=x0+(x1-x0)*(j+1)/steps;
+      for(let k=0;k<N;k++) v.face([P(a,k),P(b,k),P(b,k+1),P(a,k+1)],color,alpha);}
+    [x0,x1].forEach(x=>v.face(Array.from({length:N},(_,k)=>P(x,k)),"#1e293b",alpha));
+  };
+  /* kawat bulat; kode = kunci warna W */
+  v.tube=(pts,k,rad)=>{
+    const col=W[k].c, white=W[k].s;
+    for(let i=0;i<pts.length-1;i++){
+      const A=proj(pts[i]),B=proj(pts[i+1]),wd=2*rad*v.F/A[2], base=white?"#f5f5f0":col;
+      v.items.push({z:(A[2]+B[2])/2,draw(){g.lineCap="round";
+        const s=(c,w,off)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(A[0]-off,A[1]);g.lineTo(B[0]-off,B[1]);g.stroke()};
+        s("#0006",wd+1.2,0); s(base,wd,0);
+        if(white&&i%2===0) s(col,wd*.55,-wd*.1); s("#ffffff55",wd*.2,wd*.22);}});
+    }
+  };
+  v.text=(p,t,color="#fff",size=13,bias=3)=>{const P=proj(p);v.items.push({z:P[2]-bias,draw(){
+    g.font=`800 ${size}px system-ui,sans-serif`;g.textAlign="center";g.textBaseline="middle";
+    g.lineWidth=3;g.strokeStyle="#0009";g.strokeText(t,P[0],P[1]);g.fillStyle=color;g.fillText(t,P[0],P[1]);}})};
+  v.dot=(p,rad,color,glow)=>{const P=proj(p),R=rad*v.F/P[2];v.items.push({z:P[2]-1,draw(){
+    g.save();if(glow){g.shadowColor=color;g.shadowBlur=18}g.fillStyle=color;g.beginPath();g.arc(P[0],P[1],R,0,7);g.fill();g.restore()}})};
+  v.end=()=>v.items.sort((a,b)=>b.z-a.z).forEach(i=>i.draw());
+  return v;
+}
+
+/* ---------- Adegan meja kerja 3D ---------- */
+const N_PT=34, zs=i=>(i-3.5)*.3, KEYS=T568B;
+const PARK_TOOL=[-.5,.3,1.35], PARK_RJ=[.4,0,-3];
+const hold={tool:null,rj:null,toolFrom:PARK_TOOL,rjFrom:PARK_RJ};
+const lerp=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*Math.max(0,Math.min(1,t)));
+/* tang di meja: kepala mengarah ke kabel, titik kerja (zx) berada di posisi "at" */
+function benchTool(v,at,close,zone){
+  const sc=.55, zx={crimp:-2.74,cut:-1.98,strip:-1.34}[zone]||-2.2;
+  const T=p=>[at[0]+p[2]*sc,at[1]+p[1]*sc,at[2]+(p[0]-zx)*sc];
+  toolModel({face:(pts,c,al,bias,edge)=>v.face(pts.map(T),c,al,(bias||0)+1,edge),text:()=>{}},close,zone);
+}
+const anim={cur:null,strip:-1e9,cut:-1e9,crimp:-1e9,insert:-1e9,wires:{}};
+function wireTarget(e,k){
+  const pin=e.pins.indexOf(k), idx=KEYS.indexOf(k), pts=[];
+  const loose=e.tray.filter(x=>!e.pins.includes(x)), li=loose.indexOf(k);
+  for(let n=0;n<N_PT;n++){
+    const t=n/(N_PT-1);
+    if(pin>=0){
+      const sejak=performance.now()-anim.cut, tip=e.inserted||(e.cut&&sejak>350)?2.4:[3.5,3.1,3.7,3.2,3.6,3.3,3.8,3.0][pin];
+      const x=t*tip, s=Math.min(1,x/1.4), ease=s*s*(3-2*s);
+      const kusut=!e.inserted&&(!e.cut||sejak<-500)?Math.sin(t*9+pin*2.1)*.11*t:0;
+      pts.push([x,0,(pin-3.5)*.1+(zs(pin)-(pin-3.5)*.1)*ease+kusut]);
+    }else{
+      const pair=idx/2|0, side=loose.length>1?li/(loose.length-1)*2-1:0;
+      const twist=t*Math.PI*8+(idx%2)*Math.PI+pair;
+      pts.push([t*3, Math.sin(t*2.6)*.7+Math.sin(twist)*.08, side*2.1*t+Math.cos(twist)*.08]);
+    }
+  }
+  return pts;
+}
+/* konektor yang sudah jadi di ujung kabel satunya (urutan warna sesuai rakitan siswa) */
+function ujungJadi(v,pins,nama){
+  const k=.6, q=(x,y,z)=>[-2.75-x*k,y*k,-z*k]; /* diputar 180 derajat */
+  const sz=(...d)=>d.map(n=>n*k);
+  pins.forEach((w,i)=>v.tube(Array.from({length:12},(_,n)=>{const t=n/11;return q(-1.25+t*3.6,0,zs(i)*(.35+.65*Math.min(1,t*2.5)))}),w,.12*k));
+  v.box(q(.9,0,0),sz(3.1,.8,2.65),"#bae6fd",.18,0,"#e0f2fecc");
+  for(let i=0;i<8;i++) v.box(q(2,.16,zs(i)),sz(.8,.12,.15),"#f5b820",1,.5);
+  v.box(q(-.15,.43,0),sz(.35,.1,2.4),"#e0f2fe",.75);
+  v.text([-2,.5,-1.8],`Ujung ${nama} ✔ terpasang`,"#4ade80",12);
+}
+function drawBench(v,now){
+  const e=G.ends[G.cur], age=t=>(now-t)/1000;
+  if(anim.cur!==e){anim.cur=e;anim.wires={};anim.strip=anim.cut=anim.crimp=anim.insert=-1e9;}
+  v.begin();
+  const stripT=age(anim.strip), cutT=age(anim.cut), crT=age(anim.crimp), inT=age(anim.insert);
+  const lain=G.ends[1-G.cur], pangkal=lain.crimped?-1.8:-5;
+  if(lain.crimped) ujungJadi(v,lain.pins,"AB"[1-G.cur]);
+  if(!e.stripped){
+    v.cyl(pangkal,3,.55,"#2563eb");
+    v.text([-1,.75,0],"Kabel UTP belum dikupas");
+  }else{
+    v.cyl(pangkal,0,.55,"#2563eb");
+    if(stripT<1.2){ const m=Math.max(0,stripT-.35)*4; v.cyl(m,3+m,.56,"#2563eb",Math.max(0,1-Math.max(0,stripT-.6)*1.7)); }
+    KEYS.forEach(k=>{
+      const target=wireTarget(e,k);
+      const cur=anim.wires[k]||(anim.wires[k]=target.map(p=>[p[0],p[1]*.15,p[2]*.15]));
+      cur.forEach((p,n)=>p.forEach((_,a)=>p[a]+=(target[n][a]-p[a])*.14));
+      v.tube(cur,k,.12);
+      const pin=e.pins.indexOf(k);
+      if(pin>=0&&!e.inserted) v.text([cur[N_PT-1][0]+.35,0,zs(pin)],String(pin+1));
+    });
+    if(e.cut&&!e.inserted&&cutT>=0&&cutT<1.2){ const fall=Math.max(0,cutT-.35)**2*6;
+      e.pins.forEach((k,i)=>{if(k&&fall<4)v.tube([[2.55,-fall,zs(i)],[3.2,-fall-.1,zs(i)]],k,.12)}); }
+  }
+  if(e.stripped&&!e.inserted&&e.cut&&cutT>1.2) v.text([2.4,.5,2],"rata","#fde047");
+  if(e.cut&&!e.inserted&&cutT<0){
+    const maju=Math.min(1,(cutT+.9)/.8), x=.8+maju*1.5;
+    [1,-1].forEach(sisi=>v.box([x,.05,sisi*1.38],[.8,.45,.3],"#e8b48c",1,.8,"#b7794f"));
+    v.text([.2,.6,2.2],"Merapikan kawat…","#fde047",14,10);
+  }
+  /* konektor RJ-45 transparan: menunggu di samping (kecil), membesar saat diangkat */
+  {
+    const HOME=[.9,0,0];
+    const at=e.inserted?lerp(hold.rjFrom,HOME,inT/.8):(hold.rj||PARK_RJ);
+    const k=e.inserted?Math.min(1,.55+.45*inT/.8):hold.rj?1:.55;
+    const [x,y,z]=at, down=e.crimped?Math.min(1,Math.max(0,crT-.45)*3):0;
+    const q=(dx,dy,dz)=>[x+dx*k,y+dy*k,z+dz*k], sz=(...d)=>d.map(n=>n*k);
+    v.box(q(0,0,0),sz(3.1,.8,2.65),"#bae6fd",.13,0,"#e0f2fecc");
+    for(let i=0;i<8;i++){
+      v.box(q(1.1,.38-down*.22,zs(i)),sz(.8,.12,.15),"#f5b820",1,.5);
+      v.text(q(1.9,.45,zs(i)),String(i+1),"#fde68a",k<1?8:11);
+    }
+    v.box(q(-.3,-.55,0),sz(1.7,.14,1.3),"#cbe7f5",.55);          /* klip pengunci di bawah */
+    v.box(q(-1.05,.43-down*.2,0),sz(.35,.1,2.4),"#e0f2fe",.75);  /* pengunci jaket */
+    if(!e.inserted) v.text(q(-2,.5,0),"✋ RJ-45","#fde047");
+  }
+  /* tang crimping (bisa diseret) */
+  {
+    const jobs=[["strip",anim.strip,[0,.75,0]],["cut",anim.cut,[2.5,.65,0]],["crimp",anim.crimp,[1.2,.85,0]]];
+    const job=jobs.find(j=>(now-j[1])/1000<1.3);
+    if(job){
+      const t=age(job[1]), goal=job[2];
+      const at=t<.3?lerp(hold.toolFrom,goal,t/.3):t<.9?goal:lerp(goal,PARK_TOOL,(t-.9)/.4);
+      benchTool(v,at,t>.3&&t<.85?Math.sin((t-.3)/.55*Math.PI):0,job[0]);
+    }else{
+      hold.toolFrom=PARK_TOOL;
+      const at=hold.tool||PARK_TOOL;
+      benchTool(v,at,0,null);
+      if(!hold.tool) v.text([at[0]+.9,at[1]+.5,at[2]+.5],"✋ Tang","#fde047");
+    }
+  }
+  const diangkat=hold.tool||hold.rj;
+  if(diangkat){
+    const a=hold.tool?aksiTang(hold.tool):aksiRj(hold.rj);
+    v.text([diangkat[0]-1.1,diangkat[1],diangkat[2]],a?"Klik / lepas: "+a[0]:"Bawa ke kabel",a?"#4ade80":"#fde047",15,20);
+  }
+  if(e.crimped&&crT>1.3) v.text([-1.8,.9,0],"✔ TERKUNCI","#4ade80",15);
+  v.end();
+}
+
+/* ---------- Adegan LAN tester 3D ---------- */
+function aksiTang(p){
+  if(!p||p[0]<-4.5||p[0]>3.8||Math.abs(p[2])>1.6) return null;
+  const e=G.ends[G.cur];
+  if(!e.stripped) return ["Kupas kulit",kupas];
+  if(p[0]<(e.inserted?-1:.1)) return ["Kupas kulit",kupas];
+  return e.inserted?["Kunci (crimping)",kunci]:["Rapikan & potong",potong];
+}
+const aksiRj=p=>!p||p[0]>3.3||Math.abs(p[2])>1.6?null:["Pasang RJ-45",masukkan];
+function setupGrabs(){
+  benchView.grabs=[
+    {radius:.9,can:()=>!G.ends[G.cur].inserted,get:()=>[hold.rj||PARK_RJ],
+     move:p=>hold.rj=p,
+     drop:p=>{ hold.rj=null; const a=aksiRj(p); if(!a) return; hold.rjFrom=p; a[1](); }},
+    {radius:.6,get:()=>{const a=hold.tool||PARK_TOOL;return [0,.8,1.7,2.6].map(d=>[a[0],a[1],a[2]+d*(hold.tool?.6:1)])},
+     move:p=>hold.tool=p,
+     drop:p=>{ hold.tool=null; const a=aksiTang(p); if(!a) return; hold.toolFrom=p; a[1](); }}
+  ];
+  testView.grabs=[0,1].map(i=>({radius:.7,can:()=>!test.plug[i],get:()=>{const a=test.pos[i];return [a,[a[0]+.5,a[1],a[2]]]},
+     move:p=>test.pos[i]=p,
+     drop:p=>dropPlug(i,p)}));
+}
+const SPOT=[[0,.3,-.65],[0,.3,.65]], PORT=[[3.35,0,-2.4],[3.35,0,2.4]];
+function dropPlug(i,p){
+  const near=j=>p&&Math.hypot(p[0]-PORT[j][0],p[2]-PORT[j][2])<1.4;
+  if(near(i)) return plugIn(i);
+  test.pos[i]=SPOT[i];
+  if(near(1-i)){ beep(180,.2); test.sub=`Ujung ${"AB"[i]} masuk ke ${i?"REMOTE":"MASTER"}`; }
+}
+function plugIn(i){
+  if(test.plug[i]) return;
+  test.plug[i]=true; test.pos[i]=PORT[i]; beep(1300,.06);
+  if(test.plug[0]&&test.plug[1]){ $("#bPlug").disabled=true; playTest(); }
+  else test.sub=`Ujung ${"AB"[i]} terpasang. Pasang ujung ${"AB"[1-i]}.`;
+}
+const test={plug:[false,false],pos:[null,null],m:-1,r:-1,bad:false,title:"Siap",sub:"",color:"#fff"};
+function drawTester(v){
+  v.begin();
+  /* kabel rakitan dengan dua konektor */
+  const [a,b]=test.pos, P0=[a[0]+.6,a[1],a[2]], P3=[b[0]+.6,b[1],b[2]], P1=[P0[0]+2,.3,P0[2]], P2=[P3[0]+2,.3,P3[2]];
+  v.tube(Array.from({length:36},(_,n)=>{const t=n/35,u=1-t;return [0,1,2].map(k=>u*u*u*P0[k]+3*u*u*t*P1[k]+3*u*t*t*P2[k]+t*t*t*P3[k])}),"b",.14);
+  test.pos.forEach((p,i)=>{
+    v.box(p,[1.1,.35,.8],"#bae6fd",.55,test.plug[i]?-.2:.8,"#f0f9ff");
+    for(let k=0;k<8;k++) v.box([p[0]-.3,p[1]+.19,p[2]+(k-3.5)*.085],[.4,.04,.045],"#f5b820",1,test.plug[i]?0:1);
+    v.text([p[0]+.1,p[1]+.55,p[2]],test.plug[i]?"AB"[i]:`✋ ${"AB"[i]}`,"#fde047",14);
+  });
+  testerUnit(v,-2.4,"MASTER",test.m,test.bad?"#f87171":"#4ade80");
+  testerUnit(v,2.4,"REMOTE",test.r,test.bad?"#f87171":"#4ade80");
+  v.box([-.6,.1,-3.5],[.7,.3,.16],"#f97316");  /* saklar ON-OFF-S */
+  v.end();
+  const g=v.g; g.textAlign="center"; g.textBaseline="middle";
+  g.fillStyle=test.color; g.font="800 19px system-ui,sans-serif"; g.fillText(test.title,v.w/2,20);
+  g.fillStyle="#cbd5e1"; g.font="700 13px system-ui,sans-serif"; g.fillText(test.sub,v.w/2,42);
+}
+/* ---------- Model 3D alat dan bahan ---------- */
+/* bidang XZ diekstrusi setebal y0..y1 */
+function prism(v,pts,y0,y1,color,bias=0){
+  const lo=pts.map(p=>[p[0],y0,p[1]]), hi=pts.map(p=>[p[0],y1,p[1]]);
+  v.face(hi,color,1,bias); v.face(lo,color,1,bias-.3);
+  pts.forEach((_,i)=>{const j=(i+1)%pts.length; v.face([lo[i],lo[j],hi[j],hi[i]],color,1,bias-.1)});
+}
+/* Tang crimping 3-in-1; close = 0 (terbuka) s.d. 1 (menjepit) */
+function toolModel(v,close,zone){
+  const P=(x,y)=>[(x-225)/62,(y-100)/62];
+  const turn=a=>(x,y)=>{const c=Math.cos(a),s=Math.sin(a),dx=x-178,dy=y-100;return P(178+dx*c-dy*s,100+dx*s+dy*c)};
+  const open=.09*(1-close);
+  [[-1,0,.2],[1,-.22,-.02]].forEach(([side,y0,y1])=>{
+    const R=turn(side*open), m=y=>100+side*(y-100);
+    /* gagang berlapis karet, dibagi beberapa ruas */
+    const top=[[160,116],[205,110],[260,121],[320,141],[370,158],[432,168]], bot=[[150,92],[202,86],[262,98],[322,117],[374,134],[430,146]];
+    for(let i=0;i<5;i++) prism(v,[R(bot[i][0],m(bot[i][1])),R(bot[i+1][0],m(bot[i+1][1])),R(top[i+1][0],m(top[i+1][1])),R(top[i][0],m(top[i][1]))],y0-.04,y1+.04,i?"#1d4ed8":"#1e3a8a");
+    /* kepala baja */
+    const J=turn(-side*open*.7), M=y=>100-side*(100-y);
+    prism(v,[J(22,M(46)),J(80,M(46)),J(80,M(98)),J(20,M(98))],y0,y1,"#a8b4c2");
+    prism(v,[J(80,M(46)),J(130,M(55)),J(130,M(98)),J(80,M(98))],y0,y1,"#a8b4c2");
+    prism(v,[J(130,M(55)),J(194,M(86)),J(190,M(112)),J(130,M(98))],y0,y1,"#8896a8");
+  });
+  const part=(x0,y0,x1,y1,color,h,bias=2)=>prism(v,[P(x0,y0),P(x1,y0),P(x1,y1),P(x0,y1)],.2,h,color,bias);
+  const hi=(z,c)=>zone===z?"#facc15":c;
+  part(36,66,74,134,hi("crimp","#111827"),.27);
+  for(let i=0;i<8;i++) part(44+i*3.4,70,46+i*3.4,84,"#e2e8f0",.3,2.4);
+  part(90,70,114,96,hi("cut","#e2e8f0"),.3); part(90,104,114,130,hi("cut","#e2e8f0"),.3);
+  part(126,88,150,112,hi("strip","#334155"),.3);
+  const ring=(r)=>Array.from({length:14},(_,i)=>P(178+Math.cos(i/14*6.283)*r,100+Math.sin(i/14*6.283)*r));
+  prism(v,ring(15),.2,.36,"#64748b",2); prism(v,ring(7),.36,.42,"#1e293b",2.5);
+  [["Crimp",55,148],["Potong",102,42],["Kupas",142,158]].forEach(([t,x,y])=>{const p=P(x,y);v.text([p[0],.45,p[1]],t,zone&&zone===t.toLowerCase().replace("potong","cut").replace("kupas","strip")?"#facc15":"#fff",11)});
+}
+/* Konektor RJ-45 8P8C */
+function rjModel(v){
+  v.box([.35,0,0],[2.7,.8,2.5],"#bae6fd",.18,0,"#e0f2fe");
+  v.box([-1.45,0,0],[.9,.72,2.2],"#bae6fd",.25,0,"#e0f2fe");
+  for(let i=0;i<8;i++){
+    const z=(i-3.5)*.28;
+    v.box([1.15,.3,z],[1,.22,.13],"#f5b820",1,.6);
+    v.tube(Array.from({length:14},(_,n)=>[-2+n*.24,-.05,z]),T568B[i],.09);
+  }
+  v.box([-.45,.34,0],[.35,.12,2.3],"#e0f2fe",.75);
+  v.face([[1,-.4,-.65],[1,-.4,.65],[-1.5,-.95,.65],[-1.5,-.95,-.65]],"#cfeafa",.65,0,"#f0f9ff");
+  v.box([-1.7,-.95,0],[.5,.1,1.3],"#cfeafa",.8,0,"#f0f9ff");
+  v.cyl(-3.6,-1.9,.5,"#2563eb");
+  v.text([1.9,.55,-.98],"1","#fde68a",12); v.text([1.9,.55,.98],"8","#fde68a",12);
+}
+/* Kabel UTP: jaket dikupas dengan 4 pasang berpilin */
+function cableModel(v){
+  v.cyl(-3,0,.6,"#2563eb");
+  [["po","o",-1.6,.5],["ph","h",-.55,-.35],["pb","b",.55,.55],["pc","c",1.6,-.25]].forEach(([a,b,z,y])=>{
+    [[a,0],[b,Math.PI]].forEach(([k,ph])=>v.tube(Array.from({length:40},(_,n)=>{const t=n/39,w=t*Math.PI*8+ph;
+      return [t*3, y*t+Math.sin(w)*.16, z*(.15+.85*t)+Math.cos(w)*.16]}),k,.11));
+  });
+}
+/* Satu unit LAN tester pada posisi z */
+function testerUnit(v,z,name,lit,color){
+  v.box([-.25,0,z],[6,.8,2.1],"#e2e8f0",1,-1.5,"#475569");
+  v.box([2.9,0,z],[.35,.55,1],"#1e293b");
+  v.box([2.95,.05,z],[.3,.25,.55],"#f5b820",1,.4);
+  for(let i=0;i<9;i++){
+    const x=1.85-i*.48, on=lit===i;
+    v.dot([x,.42,z+.3],.19,on?color:"#14532d",on);
+    v.text([x,.45,z-.45],i<8?String(i+1):"G","#fff",11);
+  }
+  v.text([-2.75,.45,z],name,"#fde047",12);
+}
+let toolFx={zone:null,t:-1e9}, gallery=[], toolView;
+function animateTool(zone){ toolFx={zone,t:performance.now()}; }
+function drawGallery(){
+  gallery.forEach(([v,kind])=>{
+    v.begin();
+    if(kind==="cable") cableModel(v);
+    else if(kind==="tool") toolModel(v,(Math.sin(performance.now()/600)+1)/2*.8,null);
+    else if(kind==="rj") rjModel(v);
+    else{
+      const arc=[]; for(let n=0;n<=30;n++){const t=n/30; arc.push([2.9+Math.sin(t*Math.PI)*1.4,.2,-1.6+3.2*t]);}
+      v.tube(arc,"b",.14);
+      const led=(performance.now()/450|0)%8;
+      testerUnit(v,-1.6,"MASTER",led,"#4ade80"); testerUnit(v,1.6,"REMOTE",led,"#4ade80");
+    }
+    v.end();
+  });
+}
+function drawTool(now){
+  const a=(now-toolFx.t)/900, on=a>=0&&a<1;
+  toolView.begin(); toolModel(toolView,on?Math.sin(a*Math.PI):0,on?toolFx.zone:null); toolView.end();
+}
+let benchView,testView;
+function loop(now){
+  if($("#s-start").classList.contains("on")) drawGallery();
+  if(G&&$("#s-lab").classList.contains("on")) drawTool(now);
+  if(G&&$("#s-lab").classList.contains("on")) drawBench(benchView,now);
+  if(G&&$("#s-test").classList.contains("on")) drawTester(testView);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- Praktik ---------- */
+function say(t,warn){ const m=$("#msg"); m.textContent=t; m.className=warn?"warn":""; }
+function violate(t){ G.violations++; beep(180,.2); say("⚠ SOP: "+t+" (-2 poin SOP)",true); hud(); }
+const stepIndex = e => !e.stripped?0 : e.pins.includes(null)&&!e.cut?1 : !e.cut?2 : !e.inserted?3 : !e.crimped?4 : 5;
+const swatch = k => { const w=W[k]; return w.s?`repeating-linear-gradient(45deg,#fff 0 7px,${w.c} 7px 13px)`:w.c; };
+
+function openEnd(i){
+  benchView.release();
+  G.cur=i; startClock(); show("s-lab"); render();
+  say(`Mulai Ujung ${"AB"[i]}. Angkat tang, bawa ke kabel, lalu klik untuk mengupas.`);
+}
+function render(){
+  const e=G.ends[G.cur], idx=stepIndex(e);
+  $("#labTitle").textContent=`Praktik Ujung ${"AB"[G.cur]} — Kabel ${G.type==="straight"?"Straight-Through":"Cross-Over"}`;
+  $("#steps").innerHTML=STEP_NAMES.map((n,i)=>`<div class="${i<idx?'done':i===idx?'now':''}">${i+1}. ${n}</div>`).join("");
+  const pins=$("#pins"); pins.innerHTML="";
+  e.pins.forEach((k,i)=>{
+    const d=document.createElement("div"); d.className="slot"; d.dataset.pin=i;
+    d.innerHTML=`<b>${i+1}</b>`;
+    if(k) d.prepend(wireEl(k,i));
+    d.onclick=()=>{ if(selected&&!k) place(selected,i); };
+    pins.appendChild(d);
+  });
+  const tray=$("#tray"); tray.innerHTML="";
+  e.tray.filter(k=>!e.pins.includes(k)).forEach(k=>{
+    const box=document.createElement("div"); box.className="trayitem";
+    box.append(wireEl(k,null)); box.append(W[k].n); tray.appendChild(box);
+  });
+  $("#bNext").disabled=!e.crimped;
+  $("#bNext").textContent=G.cur===0&&!G.ends[1].crimped?"Lanjut ke Ujung B ▶":"Uji dengan LAN Tester ▶";
+  hud();
+}
+let selected=null;
+function wireEl(k,pin){
+  const d=document.createElement("div");
+  d.className="wire"; d.style.background=swatch(k); d.title=W[k].n;
+  d.setAttribute("role","button"); d.setAttribute("aria-label",W[k].n+(pin!==null?" di pin "+(pin+1):"")); d.tabIndex=0;
+  d.onpointerdown=ev=>startDrag(ev,k,pin);
+  d.onclick=ev=>ev.stopPropagation();
+  d.onkeydown=ev=>{ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault(); tapWire(k,pin);} };
+  return d;
+}
+function canArrange(){
+  const e=G.ends[G.cur];
+  if(!e.stripped){ violate("Kupas kulit kabel dulu sebelum menyusun warna."); return false; }
+  if(e.inserted){ say("Kawat sudah di dalam konektor. Tekan “Ulangi ujung ini” untuk membongkar.",true); return false; }
+  return true;
+}
+function place(k,to){
+  if(!canArrange()) return;
+  const p=G.ends[G.cur].pins, from=p.indexOf(k);
+  if(to===null){ if(from>=0) p[from]=null; }
+  else { const other=p[to]; if(from>=0) p[from]=other; p[to]=k; }
+  /* melepas kawat setelah dipotong berarti harus dipotong ulang */
+  if(p.includes(null)) G.ends[G.cur].cut=false;
+  selected=null; beep(600,.04); render();
+  say(p.includes(null)?`${p.filter(Boolean).length} dari 8 kawat terpasang.`:"Semua pin terisi. Periksa lagi, lalu potong dan ratakan.");
+}
+function tapWire(k,pin){
+  if(pin!==null) place(k,null);
+  else { const i=G.ends[G.cur].pins.indexOf(null); if(i>=0) place(k,i); }
+}
+function startDrag(ev,k,pin){
+  ev.preventDefault();
+  const sx=ev.clientX, sy=ev.clientY; let ghost=null;
+  const under=(e,q)=>{const el=document.elementFromPoint(e.clientX,e.clientY); return el&&el.closest(q);};
+  const slotAt=e=>under(e,".slot");
+  const clear=()=>document.querySelectorAll(".slot.over").forEach(s=>s.classList.remove("over"));
+  const move=e=>{
+    if(!ghost&&Math.hypot(e.clientX-sx,e.clientY-sy)<8) return;
+    if(!ghost){ ghost=document.createElement("div"); ghost.className="wire ghost"; ghost.style.background=swatch(k); document.body.appendChild(ghost); }
+    ghost.style.left=e.clientX+"px"; ghost.style.top=e.clientY+"px";
+    clear(); const over=slotAt(e); if(over) over.classList.add("over");
+  };
+  const end=e=>{
+    removeEventListener("pointermove",move); removeEventListener("pointerup",end); removeEventListener("pointercancel",end);
+    clear();
+    const dragged=!!ghost; if(ghost) ghost.remove();
+    if(e.type==="pointercancel") return;
+    if(!dragged) return tapWire(k,pin);
+    const s=slotAt(e);
+    if(s) place(k,+s.dataset.pin);
+    else if(under(e,"#tray")) place(k,null);
+  };
+  addEventListener("pointermove",move); addEventListener("pointerup",end); addEventListener("pointercancel",end);
+}
+
+const kupas=()=>{
+  const e=G.ends[G.cur];
+  if(e.stripped) return violate("Kulit sudah dikupas, jangan dikupas lagi.");
+  animateTool("strip"); beep(300,.12); anim.cur=e; anim.wires={}; anim.strip=performance.now(); anim.cut=anim.crimp=anim.insert=-1e9; e.stripped=true; render();
+  say("Kulit terkupas ±3 cm. Urai pilinan, lalu susun warna ke pin 1–8.");
+};
+const potong=()=>{
+  const e=G.ends[G.cur];
+  if(!e.stripped) return violate("Kabel belum dikupas.");
+  if(e.pins.includes(null)) return violate("Susun semua 8 warna sebelum memotong.");
+  if(e.cut) return violate("Ujung sudah rata, tidak perlu dipotong lagi.");
+  anim.cut=performance.now()+900; e.cut=true; render(); setTimeout(()=>{animateTool("cut"); beep(1100,.07);},900);
+  say("Kawat dirapikan lalu dipotong rata. Sekarang angkat RJ-45 dan pasang ke ujung kawat.");
+};
+const masukkan=()=>{
+  const e=G.ends[G.cur];
+  if(!e.cut) return violate("Ratakan ujung kawat dengan tang pemotong dulu.");
+  if(e.inserted) return say("Kabel sudah ada di dalam konektor. Lanjutkan crimping.");
+  e.inserted=true; beep(500); anim.insert=performance.now(); render();
+  say("Kawat mentok di ujung konektor dan jaket ikut masuk. Angkat tang ke konektor untuk menguncinya.");
+};
+const kunci=()=>{
+  const e=G.ends[G.cur];
+  if(!e.inserted) return violate("Masukkan kabel ke konektor RJ-45 sebelum crimping.");
+  if(e.crimped) return say("Konektor sudah terkunci.");
+  animateTool("crimp"); anim.crimp=performance.now(); beep(1500,.05); setTimeout(()=>beep(900,.08),90);
+  e.crimped=true; render();
+  say("KLIK! Pin tembaga menembus kawat dan konektor terkunci.");
+};
+$("#bReset").onclick=()=>{ benchView.release(); G.ends[G.cur]=newEnd(); render(); say("Ujung dipotong dan dirakit dari awal."); };
+$("#bNext").onclick=()=>{
+  if(!G.ends[G.cur].crimped) return;
+  const other=1-G.cur;
+  if(!G.ends[other].crimped) openEnd(other); else openTest();
+};
+
+/* ---------- Penilaian pin ---------- */
+function evaluate(){
+  const [a,b]=G.ends.map(e=>e.pins);
+  const refs=G.type==="straight"
+    ? [[T568B,T568B,"T568B","T568B"],[T568A,T568A,"T568A","T568A"]]
+    : [[T568B,T568A,"T568B","T568A"],[T568A,T568B,"T568A","T568B"]];
+  const score=r=>a.filter((k,i)=>k===r[0][i]).length+b.filter((k,i)=>k===r[1][i]).length;
+  const ref=score(refs[1])>score(refs[0])?refs[1]:refs[0];
+  return {ref,correct:score(ref),map:a.map(k=>b.indexOf(k))};
+}
+function problems(pins,ref,end){
+  const out=[], seen=new Set();
+  pins.forEach((k,i)=>{
+    if(k===ref[i]||seen.has(i)) return;
+    const j=ref.indexOf(k);
+    if(pins[j]===ref[i]){ seen.add(j); out.push(`Ujung ${end}: pin ${i+1} dan pin ${j+1} tertukar (${W[k].n} ↔ ${W[ref[i]].n}).`); }
+    else out.push(`Ujung ${end}: pin ${i+1} berisi ${W[k].n}, seharusnya ${W[ref[i]].n}.`);
+  });
+  return out;
+}
+
+/* ---------- LAN tester ---------- */
+function openTest(){
+  stopClock(); show("s-test");
+  const r=evaluate();
+  G.last=r.correct; if(G.first===null) G.first=r.correct;
+  run++;
+  Object.assign(test,{plug:[false,false],pos:[SPOT[0],SPOT[1]],m:-1,r:-1,bad:false,title:"Pasang kabel ke tester",sub:"Seret A ke MASTER, B ke REMOTE",color:"#fff"});
+  $("#testOut").innerHTML=""; $("#bPlug").disabled=false; $("#bReplay").disabled=true; $("#bScore").disabled=true;
+}
+async function playTest(){
+  const id=++run, r=evaluate(), ok=r.correct===16;
+  Object.assign(test,{m:-1,r:-1,bad:false,title:"Siap",sub:"",color:"#fff"}); $("#testOut").innerHTML=""; $("#bReplay").disabled=true;
+  await sleep(500);
+  for(let i=0;i<8;i++){
+    if(id!==run) return;
+    const j=r.map[i];
+    const bad=G.ends[0].pins[i]!==r.ref[0][i]||G.ends[1].pins[j]!==r.ref[1][j];
+    Object.assign(test,{m:i,r:j,bad,title:`Master ${i+1} → Remote ${j+1}`,sub:W[G.ends[0].pins[i]].n});
+    beep(bad?250:700+i*60,.1);
+    await sleep(750);
+  }
+  if(id!==run) return;
+  Object.assign(test,{m:-1,r:-1,title:ok?"✔ LULUS":"✘ SALAH",color:ok?"#4ade80":"#f87171",sub:`${r.correct}/16 pin benar`});
+  $("#bReplay").disabled=false; $("#bScore").disabled=false;
+  report(r,ok);
+}
+function report(r,ok){
+  const issues=[...problems(G.ends[0].pins,r.ref[0],"A"),...problems(G.ends[1].pins,r.ref[1],"B")];
+  const straightLights=r.map.every((j,i)=>i===j);
+  let html=`<div class="fb ${ok?'good':'no'}">`;
+  if(ok) html+=`<b>Hebat! Kabel ${G.type==="straight"?"Straight-Through":"Cross-Over"} benar.</b> (Ujung A ${r.ref[2]}, Ujung B ${r.ref[3]})`;
+  else{
+    html+=`<b>Rakitan belum sesuai standar.</b> Acuan terdekat: Ujung A ${r.ref[2]}, Ujung B ${r.ref[3]}.<ul>${issues.map(t=>`<li>${t}</li>`).join("")}</ul>`;
+    if(G.type==="straight"&&straightLights) html+=`<p>Catatan: lampu menyala berurutan karena kedua ujung sama, tetapi urutan warnanya tidak standar. Pasangan pilinan terpisah dapat menimbulkan gangguan sinyal.</p>`;
+  }
+  html+=`</div><h3>Urutan nyala lampu</h3><div style="overflow-x:auto"><table><tr><th>Master</th>${r.map.map((_,i)=>`<td>${i+1}</td>`).join("")}</tr><tr><th>Remote</th>${r.map.map((j,i)=>{
+    const bad=G.ends[0].pins[i]!==r.ref[0][i]||G.ends[1].pins[j]!==r.ref[1][j];
+    return `<td class="${bad?'x':''}">${j+1}</td>`;}).join("")}</tr></table></div>`;
+  $("#testOut").innerHTML=html;
+}
+function redo(list){
+  run++; list.forEach(i=>G.ends[i]=newEnd()); openEnd(list[0]);
+}
+$("#bReplay").onclick=playTest;
+$("#bPlug").onclick=()=>{plugIn(0);plugIn(1)};
+$("#bRedoA").onclick=()=>redo([0]);
+$("#bRedoB").onclick=()=>redo([1]);
+$("#bRedoAll").onclick=()=>redo([0,1]);
+
+/* ---------- Database dan Dashboard Guru ---------- */
+function setSaveStatus(message, isError=false){
+  const el=$("#cardNote"); if(el) el.textContent=message;
+  if(isError) console.warn("JariNet:",message);
+}
+async function saveScoreToCloud(payload){
+  if(!db) { setSaveStatus("Nilai tampil di perangkat ini, tetapi belum tersimpan online. Guru perlu mengisi konfigurasi Supabase.",true); return false; }
+  try{
+    const {error}=await db.from("jarinet_scores").insert(payload);
+    if(error) throw error;
+    setSaveStatus("✓ Nilai berhasil disimpan ke database online.");
+    return true;
+  }catch(err){
+    console.error(err);
+    setSaveStatus("Gagal menyimpan online: "+(err.message||"periksa koneksi dan kebijakan database"),true);
+    return false;
+  }
+}
+function showAdmin(){ show("s-admin"); const lp=$("#loginPanel"), dp=$("#dashboardPanel");
+  if(!db){ $("#loginStatus").textContent="Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY pada file index.html setelah membuat proyek Supabase."; }
+  if(db) db.auth.getSession().then(({data})=>{const signed=!!data.session;lp.hidden=signed;dp.hidden=!signed;if(signed)loadDashboard();});
+}
+$("#bTeacher").onclick=showAdmin;
+$("#bBackStart").onclick=()=>show("s-start");
+$("#bLogin").onclick=async()=>{
+  if(!db){$("#loginStatus").textContent="Supabase belum dikonfigurasi.";return;}
+  $("#loginStatus").textContent="Memeriksa akun…";
+  const {data,error}=await db.auth.signInWithPassword({email:$("#teacherEmail").value.trim(),password:$("#teacherPassword").value});
+  if(error){$("#loginStatus").textContent="Login gagal: "+error.message;return;}
+  const {data:allowed,error:checkErr}=await db.rpc("is_jarinet_teacher");
+  if(checkErr||allowed!==true){await db.auth.signOut();$("#loginStatus").textContent="Akun berhasil login, tetapi belum diberi hak guru. Hubungi pengelola database.";return;}
+  $("#loginPanel").hidden=true;$("#dashboardPanel").hidden=false;loadDashboard();
+};
+$("#bLogout").onclick=async()=>{if(db) await db.auth.signOut();$("#loginPanel").hidden=false;$("#dashboardPanel").hidden=true;};
+$("#bRefresh").onclick=()=>loadDashboard();
+$("#classFilter").onchange=renderDashboard;
+$("#nameFilter").oninput=renderDashboard;
+async function loadDashboard(){
+  if(!db)return;
+  $("#dashStatus").textContent="Mengambil rekap…";
+  const {data,error}=await db.from("jarinet_scores").select("id,student_name,class_name,case_name,cable_type,analysis_score,pin_score,sop_score,time_score,total_score,predicate,elapsed_seconds,created_at").order("created_at",{ascending:false}).limit(5000);
+  if(error){$("#dashStatus").textContent="Tidak dapat memuat data: "+error.message;return;}
+  dashboardRows=data||[];
+  const classes=[...new Set(dashboardRows.map(x=>x.class_name).filter(Boolean))].sort();
+  const sel=$("#classFilter"), old=sel.value;sel.innerHTML='<option value="">Semua kelas</option>'+classes.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");if(classes.includes(old))sel.value=old;
+  renderDashboard();
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function filteredRows(){const cl=$("#classFilter").value, q=$("#nameFilter").value.trim().toLowerCase();return dashboardRows.filter(r=>(!cl||r.class_name===cl)&&(!q||r.student_name.toLowerCase().includes(q)));}
+function renderDashboard(){
+  const rows=filteredRows(), body=$("#adminTable tbody");body.innerHTML="";
+  rows.forEach(r=>{const tr=document.createElement("tr");[r.student_name,r.class_name,r.case_name,r.cable_type,r.analysis_score,r.pin_score,r.sop_score,`${r.time_score} (${formatSeconds(r.elapsed_seconds)})`,r.total_score,r.predicate,new Date(r.created_at).toLocaleString("id-ID")].forEach(v=>{const td=document.createElement("td");td.textContent=v??"";tr.appendChild(td);});body.appendChild(tr);});
+  $("#dashStatus").textContent=`Menampilkan ${rows.length} dari ${dashboardRows.length} hasil. Data tersimpan di Supabase.`;
+}
+function formatSeconds(s){s=Number(s)||0;return String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0");}
+$("#bExcel").onclick=()=>{const rows=filteredRows();if(!rows.length){alert("Tidak ada data untuk diekspor.");return;}if(!window.XLSX){alert("Pustaka Excel belum termuat. Periksa koneksi internet.");return;}const data=rows.map(r=>({Nama:r.student_name,Kelas:r.class_name,Kasus:r.case_name,Jenis_Kabel:r.cable_type,Analisis:r.analysis_score,Ketepatan_Pin:r.pin_score,SOP:r.sop_score,Waktu_Poin:r.time_score,Durasi:formatSeconds(r.elapsed_seconds),Total:r.total_score,Predikat:r.predicate,Tanggal:new Date(r.created_at).toLocaleString("id-ID")}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data),"Rekap JariNet");XLSX.writeFile(wb,"Rekap_Nilai_JariNet3D.xlsx");};
+$("#bPdf").onclick=()=>{const rows=filteredRows();const w=window.open("","_blank");if(!w){alert("Izinkan pop-up untuk membuat PDF.");return;}const trs=rows.map(r=>`<tr><td>${escapeHtml(r.student_name)}</td><td>${escapeHtml(r.class_name)}</td><td>${escapeHtml(r.case_name)}</td><td>${r.total_score}</td><td>${escapeHtml(r.predicate)}</td><td>${new Date(r.created_at).toLocaleString("id-ID")}</td></tr>`).join("");w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Rekap JariNet 3D</title><style>body{font:12px Arial;padding:20px}h2{text-align:center}table{border-collapse:collapse;width:100%}th,td{border:1px solid #777;padding:6px;text-align:left}@media print{button{display:none}}</style></head><body><h2>REKAP NILAI JARINET 3D</h2><p>Jumlah data: ${rows.length}</p><table><thead><tr><th>Nama</th><th>Kelas</th><th>Kasus</th><th>Total</th><th>Predikat</th><th>Tanggal</th></tr></thead><tbody>${trs}</tbody></table><p><button onclick="window.print()">Cetak / Simpan PDF</button></p></body></html>`);w.document.close();};
+
+/* ---------- Kartu nilai ---------- */
+$("#bScore").onclick=()=>{
+  run++; stopClock();
+  const analisis=G.quizRight?20:0;
+  const pin=Math.round((G.first+G.last)/32*50);
+  const sop=Math.max(0,20-G.violations*2);
+  const t=G.time, waktu=t<=240?10:t<=360?8:t<=480?6:t<=600?4:2;
+  const total=analisis+pin+sop+waktu;
+  const [pred,color]=total>=90?["A · Sangat Baik","#16a34a"]:total>=80?["B · Baik","#2563eb"]:total>=70?["C · Cukup","#d97706"]:["D · Perlu Bimbingan","#dc2626"];
+  const tbl=$("#cardTable"); tbl.innerHTML="";
+  const c=G.case;
+  [["Nama",G.nama],["Kelas",G.kelas],["Kasus",`${c[0]} ↔ ${c[1]}`],["Jenis kabel",(()=>{const nm=x=>x==="straight"?"Straight-Through":"Cross-Over";const jawab=G.quizRight?G.type:(G.type==="straight"?"cross":"straight");return nm(jawab)+(G.quizRight?"":" (salah)");})(),!G.quizRight],
+   ["Analisis",`${analisis} / 20`],["Ketepatan Pin",`${pin} / 50`],["SOP",`${sop} / 20`],["Waktu",`${waktu} / 10 (${fmt(t)})`]]
+  .forEach(([k,v,bad])=>{const tr=tbl.insertRow(); const th=document.createElement("th"); th.textContent=k; th.style.textAlign="left"; tr.appendChild(th); const td=tr.insertCell(); td.textContent=v; if(bad){td.style.color="#dc2626"; td.style.fontWeight="700";}});
+  $("#total").textContent=total; $("#pred").textContent=pred; $("#pred").style.background=color;
+  $("#cardNote").textContent=`Uji pertama ${G.first}/16 pin, uji terakhir ${G.last}/16 pin · ${new Date().toLocaleString("id-ID")} · Menyimpan…`;
+  const payload={student_name:G.nama,class_name:G.kelas,case_name:`${c[0]} ↔ ${c[1]}`,cable_type:G.type==="straight"?"Straight-Through":"Cross-Over",quiz_correct:G.quizRight,analysis_score:analisis,pin_score:pin,sop_score:sop,time_score:waktu,elapsed_seconds:Math.round(t),total_score:total,predicate:pred,first_test_pins:G.first,last_test_pins:G.last,sop_violations:G.violations};
+  show("s-score");
+  saveScoreToCloud(payload);
+};
+
+/* ---------- Kuis ---------- */
+function deviceIcon(name,x){
+  let s="";
+  if(name==="PC") s=`<rect x="8" y="6" width="64" height="44" rx="4" fill="#1e293b"/><rect x="12" y="10" width="56" height="36" fill="#38bdf8"/><path d="M34 50h12l3 12H31z" fill="#475569"/><rect x="22" y="62" width="36" height="5" fill="#334155"/>`;
+  else if(name==="Laptop") s=`<rect x="14" y="14" width="52" height="38" rx="3" fill="#1e293b"/><rect x="18" y="18" width="44" height="30" fill="#38bdf8"/><path d="M2 62 L14 52 H66 L78 62 Z" fill="#94a3b8"/>`;
+  else if(name==="Switch"||name==="Hub") s=`<rect x="0" y="28" width="80" height="30" rx="4" fill="${name==="Hub"?'#475569':'#1d4ed8'}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${7+i*12}" y="40" width="9" height="10" fill="#0f172a"/><circle cx="${11+i*12}" cy="34" r="2" fill="#4ade80"/>`).join("")}`;
+  else if(name==="Router") s=`<path d="M16 36 L8 6 M64 36 L72 6" stroke="#0f172a" stroke-width="5"/><rect x="4" y="36" width="72" height="26" rx="8" fill="#334155"/>${[0,1,2,3].map(i=>`<circle cx="${22+i*12}" cy="49" r="3" fill="#4ade80"/>`).join("")}`;
+  else if(name==="Access Point") s=`<ellipse cx="40" cy="52" rx="36" ry="12" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><path d="M26 30 Q40 16 54 30 M18 22 Q40 0 62 22" fill="none" stroke="#2563eb" stroke-width="4"/><circle cx="40" cy="52" r="3" fill="#16a34a"/>`;
+  else s=`<rect x="18" y="2" width="44" height="68" rx="4" fill="#1e293b"/>${[0,1,2,3].map(i=>`<rect x="23" y="${9+i*14}" width="34" height="9" fill="#64748b"/><circle cx="52" cy="${13.5+i*14}" r="2" fill="#4ade80"/>`).join("")}`;
+  return `<g transform="translate(${x},20)">${s}<text x="40" y="92" text-anchor="middle" font-size="14" font-weight="700">${name}</text></g>`;
+}
+function stdTable(title,arr){
+  return `<div class="std"><b>${title}</b>${arr.map((k,i)=>`<div><b>${i+1}</b><span class="chip" style="background:${swatch(k)}"></span>${W[k].n}</div>`).join("")}</div>`;
+}
+function mulai(){
+  const nama=$("#nama").value.trim(), kelas=$("#kelas").value.trim();
+  if(!nama||!kelas){ $("#formErr").textContent="Nama dan Kelas wajib diisi."; return; }
+  $("#formErr").textContent="";
+  const c=CASES[Math.random()*CASES.length|0];
+  G={nama,kelas,case:c,type:c[2],quizRight:false,violations:0,time:0,cur:0,ends:[newEnd(),newEnd()],first:null,last:0};
+  tStart=null;
+  $("#caseSvg").innerHTML=deviceIcon(c[0],50)+deviceIcon(c[1],390)+`<path d="M140 65 H380" stroke="#2563eb" stroke-width="5" stroke-dasharray="12 6"/><circle cx="260" cy="65" r="20" fill="#facc15"/><text x="260" y="73" font-size="22" font-weight="800" text-anchor="middle">?</text>`;
+  $("#caseText").textContent=c[3];
+  $("#quizFb").innerHTML="";
+  document.querySelectorAll("[data-ans]").forEach(b=>{b.disabled=false; b.className="";});
+  show("s-quiz"); hud();
+}
+$("#bStart").onclick=mulai;
+$("#form").onsubmit=ev=>{ ev.preventDefault(); mulai(); };
+$("#form").onkeydown=ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); mulai(); } };
+document.querySelectorAll("[data-ans]").forEach(btn=>btn.onclick=()=>{
+  G.quizRight=btn.dataset.ans===G.type;
+  document.querySelectorAll("[data-ans]").forEach(b=>{b.disabled=true; b.className=b.dataset.ans===G.type?"ok":"sec";});
+  const st=G.type==="straight";
+  $("#quizFb").innerHTML=`<div class="fb ${G.quizRight?'good':'no'}">
+    <p><b>${G.quizRight?"✔ Jawaban benar! (+20)":"✘ Kurang tepat."}</b> Kasus ini memakai <b>${st?"Straight-Through":"Cross-Over"}</b>, karena secara konvensi ${st?"kedua perangkat berbeda jenis port: kedua ujung kabel memakai urutan yang sama (T568B–T568B).":"kedua perangkat berjenis port sama: satu ujung T568A dan ujung lain T568B."}</p>
+    <p class="mut">Perangkat modern umumnya punya Auto-MDIX, tetapi aturan dasar ini tetap perlu dikuasai.</p>
+    <p><b>Hafalkan dulu! Tabel ini disembunyikan saat praktik.</b></p>
+    <div class="stds">${stdTable("T568B",T568B)}${stdTable("T568A",T568A)}</div>
+    <div class="row"><button id="bGo">Mulai Praktik Ujung A ▶</button></div></div>`;
+  $("#bGo").onclick=()=>openEnd(0);
+});
+$("#bAgain").onclick=()=>{ G=null; tStart=null; hud(); show("s-start"); };
+
+
+/* ---------- Kompatibilitas ---------- */
+(function(){
+  try{
+    var f=document.createElement("div");
+    f.style.cssText="display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden";
+    f.appendChild(document.createElement("div"));f.appendChild(document.createElement("div"));
+    document.body.appendChild(f);
+    var ok=f.scrollHeight===1; document.body.removeChild(f);
+    if(!ok) document.documentElement.classList.add("nogap");
+  }catch(e){}
+  var unlock=function(){beep(1,.001);removeEventListener("touchend",unlock);removeEventListener("pointerdown",unlock);removeEventListener("click",unlock)};
+  addEventListener("touchend",unlock,{passive:true});addEventListener("pointerdown",unlock,{passive:true});addEventListener("click",unlock);
+})();
+if(!window.PointerEvent){
+  document.addEventListener("DOMContentLoaded",function(){
+    var n=document.getElementById("nojs");
+    if(n) n.insertAdjacentHTML("beforebegin",'<p style="background:#fef3c7;color:#92400e;padding:10px;border-radius:10px;margin-bottom:8px">Peramban Anda terlalu lama. Perbarui Safari/Chrome agar seret-dan-lepas berfungsi.</p>');
+  });
+}
+
+/* ---------- Inisialisasi ---------- */
+gallery=[
+  ["cable",{yaw:.5,el:.6,target:[0,0,0],spanW:6.6,spanH:5}],
+  ["tool",{yaw:0,el:1.05,target:[0,0,0],spanW:7.4,spanH:5.4}],
+  ["rj",{yaw:.7,el:.55,target:[-.7,-.2,0],spanW:6.2,spanH:4.4}],
+  ["tester",{yaw:.4,el:.9,target:[.4,0,0],spanW:8,spanH:6}]
+].map(([k,o])=>[makeView($("#pic-"+k),{...o,spin:.008}),k]);
+toolView=makeView($("#tool"),{yaw:1.5708,el:1.15,target:[0,0,0],spanW:7.2,spanH:4});
+benchView=makeView($("#work"),{yaw:.25,el:.98,target:[.8,0,0],spanW:7,spanH:10,floor:-1.6});
+testView=makeView($("#tester"),{yaw:0,el:1.05,target:[.7,0,0],spanW:8.6,spanH:8.4,floor:-.6});
+setupGrabs();
+requestAnimationFrame(loop);
+$("#nojs").remove();
+</script>
+</body>
+</html>
